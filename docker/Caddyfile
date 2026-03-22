@@ -1,0 +1,13 @@
+:80 {
+	# api → bun/hono server
+	handle /api/* {
+		reverse_proxy localhost:3000
+	}
+
+	# static frontend (SPA fallback)
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

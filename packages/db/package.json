@@ -1,0 +1,20 @@
+{
+  "name": "@loop/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./schema": "./schema.ts"
+  },
+  "scripts": {
+    "generate": "bunx drizzle-kit generate --config=../../drizzle.config.ts",
+    "push": "mkdir -p data && bunx drizzle-kit push --config=../../drizzle.config.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.1"
+  }
+}
